@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand & surface colours (DESIGN-SPEC §1) */
+  --emerald: #0E3B2A;
+  --emerald-deep: #08241A;
+  --emerald-footer: #0A2C20;
+  --gold: #C9A45C;
+  --gold-antique: #7E6026;
+  --ivory: #FBF8F1;
+  --pearl: #EADBB8;
+  --sand: #F1EBDD;
+  --mint: #E9F0EC;
+  --garnet: #8E1B2A;
+  --ink: #1F2E27;
+  --text-muted: #45524B;
+  --text-subtle: #5E6A63;
+  --muted-on-dark: #CDBF9E;
+  --border: #EDE5D3;
+  --border-input: #E3DCCB;
+
+  /* Layout & rhythm */
+  --container-max: 1240px;
+  --container-pad: 24px;
+  --section-py: 112px;
+  --section-py-mobile: 72px;
+
+  /* Radii & shadows */
+  --radius-pill: 999px;
+  --radius-card: 22px;
+  --radius-panel: 36px;
+  --radius-footer: 32px;
+  --radius-input: 14px;
+  --radius-chip: 16px;
+  --shadow-card-hover: 0 20px 48px rgba(14, 59, 42, 0.12);
+  --shadow-floating: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+@theme inline {
+  --color-emerald: var(--emerald);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-emerald-footer: var(--emerald-footer);
+  --color-gold: var(--gold);
+  --color-gold-antique: var(--gold-antique);
+  --color-ivory: var(--ivory);
+  --color-pearl: var(--pearl);
+  --color-sand: var(--sand);
+  --color-mint: var(--mint);
+  --color-garnet: var(--garnet);
+  --color-ink: var(--ink);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-muted-on-dark: var(--muted-on-dark);
+  --color-border: var(--border);
+  --color-border-input: var(--border-input);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-accent: var(--font-accent);
+
+  --breakpoint-nav: 1200px;
+
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-floating: var(--shadow-floating);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@keyframes ke-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes ke-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ke-marquee-track,
+  .ke-hero-progress {
+    animation: none !important;
+  }
+}
