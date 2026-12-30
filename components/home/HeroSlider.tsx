@@ -61,10 +61,13 @@ export function HeroSlider({ children }: HeroSliderProps) {
       aria-label="Karen Hospitality highlights"
       onKeyDown={handleKeyDown}
       {...handlers}
-      className="relative flex min-h-[640px] flex-col overflow-hidden bg-emerald md:min-h-[780px]"
+      className="relative flex min-h-[640px] flex-col overflow-hidden bg-[#0A2C20] md:min-h-[780px]"
     >
-      {/* Background images */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Background images: full width on mobile, right 60% on desktop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 left-0 md:left-[40%]"
+      >
         {heroSlides.map((slide, index) => {
           const isActive = index === active;
           return (
@@ -73,11 +76,12 @@ export function HeroSlider({ children }: HeroSliderProps) {
               src={slide.image.src}
               alt={slide.image.alt}
               fill
-              sizes="100vw"
+              sizes="(min-width:768px) 60vw, 100vw"
               preload={index === 0}
               fetchPriority={index === 0 ? "high" : undefined}
               loading={index === 0 ? undefined : "eager"}
               style={{
+                objectPosition: slide.image.objectPosition ?? "center center",
                 transition: reducedMotion
                   ? "none"
                   : "opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 8s ease-out",
@@ -95,10 +99,10 @@ export function HeroSlider({ children }: HeroSliderProps) {
         })}
       </div>
 
-      {/* Overlay gradient (flat 0.86 on mobile, directional gradient on md+) */}
+      {/* Overlay gradient (84% dark green on mobile, fades from solid #0A2C20 on left into right 60% photo on desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[rgba(10,44,32,0.86)] md:bg-[linear-gradient(90deg,rgba(10,44,32,0.94)_0%,rgba(10,44,32,0.82)_45%,rgba(10,44,32,0.35)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[rgba(10,44,32,0.84)] md:bg-[linear-gradient(90deg,#0A2C20_0%,#0A2C20_38%,rgba(10,44,32,0.78)_54%,rgba(10,44,32,0.22)_78%,rgba(10,44,32,0.1)_100%)]"
       />
 
       {/* UtilityBar + Header */}

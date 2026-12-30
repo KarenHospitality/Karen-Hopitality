@@ -68,7 +68,7 @@ All homepage copy, navigation, services, FAQs, and company facts are centralized
 - `data/sections.ts` — Chef recruitment steps & legal disclaimer, process steps, why-us features, testimonials, FAQs, CTA band, contact copy, and footer links.
 
 ### Replacing Images & Testimonials
-- **Images**: Replace files in `public/images/` and `public/brand/` using the same WebP/PNG filenames so no component imports need to change.
+- **Images**: Website images are organized by year and month in `public/images/2026/12/` (and logos in `public/brand/`). Add new optimized `.webp` files in `public/images/YYYY/MM/` and update the paths/alt text in `data/hero-slides.ts`, `data/services.ts`, and `data/sections.ts`.
 - **Testimonials**: Update `testimonials` in `data/sections.ts` with client-approved quotes and set `isPlaceholder: false`. Until real quotes are added, placeholder testimonials are hidden in production unless `NEXT_PUBLIC_SHOW_PLACEHOLDER_TESTIMONIALS="true"` is set.
 
 ### Environment Variables (`.env.local`)

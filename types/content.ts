@@ -9,7 +9,7 @@ export type HeroSlide = {
   /** Only the first slide renders as <h1>; the rest render as <h2>. */
   heading: string;
   description: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; objectPosition?: string };
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
 };

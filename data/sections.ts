@@ -12,7 +12,10 @@ export const chefRecruitment = {
   heading: "Bring An Authentic Chef From India To Your Restaurant.",
   intro:
     "For new openings and established kitchens alike, we find the right chef or specialist team in India and coordinate the O-1 / O-2 process end to end.",
-  image: { src: "/images/chef-flame.webp", alt: "Chef cooking over a flame" },
+  image: {
+    src: "/images/2026/12/12-chef-from-india-section.webp",
+    alt: "Specialist Indian chef plating a dish in a US restaurant kitchen with Indian and US flags and O-1 / O-2 visa approval",
+  },
   steps: [
     {
       number: "1",
@@ -197,7 +200,7 @@ export const contactSection = {
   description:
     "Book a consultation for your new opening or established restaurant, and receive a tailored service proposal.",
   formTitle: "Tell us about your restaurant",
-  backgroundImage: "/images/dining-room-warm.webp",
+  backgroundImage: "/images/2026/12/13-contact-section-background.webp",
 };
 
 // ---------- Footer ----------

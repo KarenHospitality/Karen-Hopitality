@@ -9,8 +9,9 @@ export const services: Service[] = [
     shortDescription:
       "Kitchen and front-of-house teams for new openings, open vacancies and growing restaurants.",
     image: {
-      src: "/images/kitchen-team.webp",
-      alt: "Restaurant kitchen team at work",
+      src: "/images/2026/12/05-service-01-restaurant-staffing.webp",
+      alt: "Uniformed restaurant chefs and kitchen leadership team ready for service",
+      objectPosition: "center 60%",
     },
     href: "#contact",
     includes: [
@@ -29,8 +30,9 @@ export const services: Service[] = [
     shortDescription:
       "Equip a new kitchen, upgrade what you have, or restock on a regular basis.",
     image: {
-      src: "/images/plated-dish.webp",
-      alt: "Plated dish with glassware and tableware",
+      src: "/images/2026/12/06-service-02-equipment-supplies.webp",
+      alt: "Commercial restaurant kitchen stainless steel equipment, utensils and prep stations",
+      objectPosition: "center center",
     },
     href: "#contact",
     includes: [
@@ -48,8 +50,9 @@ export const services: Service[] = [
     shortDescription:
       "Furniture and layouts for new dining rooms and refreshes of existing ones.",
     image: {
-      src: "/images/dining-linen.webp",
-      alt: "Dining room set with linen tablecloths",
+      src: "/images/2026/12/07-service-03-furniture-dining-setup.webp",
+      alt: "Restaurant dining room arranged with tables, chairs, lighting and table settings",
+      objectPosition: "center 60%",
     },
     href: "#contact",
     includes: [
@@ -66,8 +69,9 @@ export const services: Service[] = [
     shortDescription:
       "Architects, designers and Vastu guidance for build-outs and renovations.",
     image: {
-      src: "/images/restaurant-interior.webp",
-      alt: "Open restaurant interior with planned layout",
+      src: "/images/2026/12/08-service-04-architecture-design-vastu.webp",
+      alt: "Architectural restaurant interior with planned spatial layout, pendant lighting and Vastu harmony",
+      objectPosition: "center 40%",
     },
     href: "#contact",
     includes: [
@@ -85,8 +89,9 @@ export const services: Service[] = [
     shortDescription:
       "New and refreshed food, beverage and bar menus that are easy to order from.",
     image: {
-      src: "/images/indian-thali.webp",
-      alt: "Indian thali with curries and bread",
+      src: "/images/2026/12/09-service-05-menu-planning-design.webp",
+      alt: "Hospitality specialist reviewing restaurant menu layout and design",
+      objectPosition: "center 35%",
     },
     href: "#contact",
     includes: [
@@ -102,9 +107,9 @@ export const services: Service[] = [
     shortDescription:
       "Kitchen, service, bar and hygiene training for new teams and existing staff.",
     image: {
-      src: "/images/chef-portrait.webp",
-      alt: "Chef in whites standing in a restaurant",
-      objectPosition: "center 20%",
+      src: "/images/2026/12/10-service-06-chef-staff-training.webp",
+      alt: "Chef and hospitality staff participating in hands-on kitchen and service training",
+      objectPosition: "center 40%",
     },
     href: "#contact",
     includes: [
@@ -121,8 +126,9 @@ export const services: Service[] = [
     shortDescription:
       "Openings, relaunches and day-to-day support as your restaurant grows.",
     image: {
-      src: "/images/restaurant-bar.webp",
-      alt: "Restaurant bar ready for service",
+      src: "/images/2026/12/11-service-07-opening-ongoing-support.webp",
+      alt: "Restaurant host, chef and management team ready for opening day and ongoing operations",
+      objectPosition: "center 30%",
     },
     href: "#contact",
     includes: [
