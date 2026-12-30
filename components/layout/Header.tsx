@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -10,12 +12,19 @@ import { useScrolled } from "@/hooks/useScrolled";
 import { cn } from "@/lib/utils";
 
 export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const scrolled = useScrolled(80);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  const resolveHref = (href: string) =>
+    !isHome && href.startsWith("#") ? `/${href}` : href;
+
   useEffect(() => {
+    if (!isHome) return;
+
     const ids = mainNav
       .map((item) => item.href)
       .filter((href) => href.startsWith("#"))
@@ -52,7 +61,7 @@ export function Header() {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   return (
     <div className="relative z-20 h-[94px] sm:h-[100px]">
@@ -72,8 +81,8 @@ export function Header() {
               : "rounded-full border border-[rgba(251,248,241,0.14)] bg-[rgba(251,248,241,0.08)] py-2.5 pr-2.5 pl-6 backdrop-blur-[14px]",
           )}
         >
-          <a
-            href="#top"
+          <Link
+            href={isHome ? "#top" : "/"}
             aria-label="Karen Hospitality home"
             className="flex shrink-0 items-center"
           >
@@ -85,18 +94,19 @@ export function Header() {
               preload
               className="block h-[30px] w-auto sm:h-[36px]"
             />
-          </a>
+          </Link>
 
           <nav aria-label="Main" className="flex items-center gap-7">
             <div className="hidden items-center gap-[26px] text-[15px] font-medium nav:flex">
               {mainNav.map((item) => {
                 const sectionId = item.href.replace(/^#/, "");
-                const isActive = activeSection === sectionId;
+                const isActive = isHome && activeSection === sectionId;
+                const href = resolveHref(item.href);
 
                 return (
                   <a
                     key={item.href}
-                    href={item.href}
+                    href={href}
                     className={cn(
                       "relative py-1 whitespace-nowrap transition-colors duration-200",
                       "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-gold after:transition-transform after:duration-200",
@@ -113,7 +123,7 @@ export function Header() {
 
             <div className="flex items-center gap-2.5">
               <Button
-                href={primaryCta.href}
+                href={resolveHref(primaryCta.href)}
                 variant="primary"
                 size="sm"
                 className="hidden sm:inline-flex"

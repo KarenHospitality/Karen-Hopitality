@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { mainNav, primaryCta, site } from "@/data/site";
@@ -21,9 +23,14 @@ export function MobileMenu({
   activeSection,
   returnFocusRef,
 }: MobileMenuProps) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+
+  const resolveHref = (href: string) =>
+    !isHome && href.startsWith("#") ? `/${href}` : href;
 
   useLockBodyScroll(open);
 
@@ -92,8 +99,8 @@ export function MobileMenu({
       >
         <div className="flex flex-col gap-8">
           <div className="flex items-center justify-between gap-4 border-b border-gold/20 pb-5">
-            <a
-              href="#top"
+            <Link
+              href={isHome ? "#top" : "/"}
               onClick={onClose}
               aria-label="Karen Hospitality home"
               className="inline-flex shrink-0"
@@ -105,7 +112,7 @@ export function MobileMenu({
                 height={36}
                 className="block h-[30px] w-auto"
               />
-            </a>
+            </Link>
             <button
               ref={closeBtnRef}
               type="button"
@@ -121,12 +128,12 @@ export function MobileMenu({
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {mainNav.map((item) => {
                 const sectionId = item.href.replace(/^#/, "");
-                const isActive = activeSection === sectionId;
+                const isActive = isHome && activeSection === sectionId;
 
                 return (
                   <li key={item.href}>
                     <a
-                      href={item.href}
+                      href={resolveHref(item.href)}
                       onClick={onClose}
                       className={cn(
                         "flex min-h-[48px] items-center justify-between border-b border-ivory/10 text-[20px] font-medium transition-colors",
@@ -151,7 +158,7 @@ export function MobileMenu({
 
         <div className="flex flex-col gap-4 pt-8">
           <Button
-            href={primaryCta.href}
+            href={resolveHref(primaryCta.href)}
             variant="primary"
             onClick={onClose}
             className="w-full"

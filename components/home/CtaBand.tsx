@@ -4,12 +4,22 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ctaBand } from "@/data/sections";
 import { primaryCta, site } from "@/data/site";
+import { cn } from "@/lib/utils";
 
-export function CtaBand() {
+type CtaBandProps = {
+  hashPrefix?: string;
+  className?: string;
+};
+
+export function CtaBand({ hashPrefix = "", className }: CtaBandProps) {
+  const ctaHref = primaryCta.href.startsWith("#")
+    ? `${hashPrefix}${primaryCta.href}`
+    : primaryCta.href;
+
   return (
     <section
       aria-label="Book a consultation"
-      className="pb-[72px] md:pb-[112px]"
+      className={cn("pb-[72px] md:pb-[112px]", className)}
     >
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-emerald px-[clamp(24px,4vw,56px)] py-10">
@@ -31,7 +41,7 @@ export function CtaBand() {
 
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <Button
-              href={primaryCta.href}
+              href={ctaHref}
               variant="primary"
               className="w-full sm:w-auto"
             >

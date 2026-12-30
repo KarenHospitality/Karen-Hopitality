@@ -31,9 +31,15 @@ async function getCurrentYear(): Promise<number> {
   return new Date().getFullYear();
 }
 
-export async function Footer() {
+type FooterProps = {
+  hashPrefix?: string;
+};
+
+export async function Footer({ hashPrefix = "" }: FooterProps) {
   const visibleSocials = socialLinks.filter((item) => item.href.trim() !== "");
   const currentYear = await getCurrentYear();
+  const resolveHref = (href: string) =>
+    href.startsWith("#") ? `${hashPrefix}${href}` : href;
 
   return (
     <footer className="px-6 pb-6">
@@ -41,7 +47,7 @@ export async function Footer() {
         <div className="flex flex-wrap gap-x-12 gap-y-10">
           <div className="flex max-w-[380px] flex-[1.6_1_280px] flex-col gap-5">
             <a
-              href="#top"
+              href={resolveHref("#top")}
               aria-label="Karen Hospitality home"
               className="self-start"
             >
@@ -97,7 +103,7 @@ export async function Footer() {
                         </Link>
                       ) : (
                         <a
-                          href={link.href}
+                          href={resolveHref(link.href)}
                           className="text-pearl no-underline transition-colors hover:text-gold"
                         >
                           {link.label}
@@ -153,7 +159,7 @@ export async function Footer() {
               </Link>
             ))}
             <a
-              href="#top"
+              href={resolveHref("#top")}
               className="text-muted-on-dark underline underline-offset-4 transition-colors hover:text-gold"
             >
               Back to top ↑
