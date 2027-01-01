@@ -128,27 +128,49 @@ export function MobileMenu({
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {mainNav.map((item) => {
                 const sectionId = item.href.replace(/^#/, "");
-                const isActive = isHome && activeSection === sectionId;
+                const isActive = item.href.startsWith("#")
+                  ? isHome && activeSection === sectionId
+                  : pathname === item.href;
 
                 return (
                   <li key={item.href}>
-                    <a
-                      href={resolveHref(item.href)}
-                      onClick={onClose}
-                      className={cn(
-                        "flex min-h-[48px] items-center justify-between border-b border-ivory/10 text-[20px] font-medium transition-colors",
-                        isActive
-                          ? "text-gold"
-                          : "text-ivory hover:text-gold",
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <Icon
-                        name="arrow-right"
-                        size={18}
-                        className="text-gold/70"
-                      />
-                    </a>
+                    {item.href.startsWith("/") ? (
+                      <Link
+                        href={item.href}
+                        onClick={onClose}
+                        className={cn(
+                          "flex min-h-[48px] items-center justify-between border-b border-ivory/10 text-[20px] font-medium transition-colors",
+                          isActive
+                            ? "text-gold"
+                            : "text-ivory hover:text-gold",
+                        )}
+                      >
+                        <span>{item.label}</span>
+                        <Icon
+                          name="arrow-right"
+                          size={18}
+                          className="text-gold/70"
+                        />
+                      </Link>
+                    ) : (
+                      <a
+                        href={resolveHref(item.href)}
+                        onClick={onClose}
+                        className={cn(
+                          "flex min-h-[48px] items-center justify-between border-b border-ivory/10 text-[20px] font-medium transition-colors",
+                          isActive
+                            ? "text-gold"
+                            : "text-ivory hover:text-gold",
+                        )}
+                      >
+                        <span>{item.label}</span>
+                        <Icon
+                          name="arrow-right"
+                          size={18}
+                          className="text-gold/70"
+                        />
+                      </a>
+                    )}
                   </li>
                 );
               })}

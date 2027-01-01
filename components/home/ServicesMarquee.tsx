@@ -8,7 +8,7 @@ export function ServicesMarquee() {
       className="overflow-hidden border-t border-gold/25 bg-emerald py-[22px]"
     >
       <div
-        className="ke-marquee-track flex w-max gap-12 whitespace-nowrap text-[22px] font-bold text-pearl"
+        className="ke-marquee-track flex w-max gap-8 whitespace-nowrap text-[18px] font-bold text-pearl sm:gap-12 sm:text-[22px]"
         style={{ animation: "ke-scroll 40s linear infinite" }}
       >
         {[0, 1].map((dup) => (

@@ -37,7 +37,7 @@ export function Testimonials() {
       className="pb-[72px] md:pb-[112px]"
     >
       <Container>
-        <div className="flex flex-wrap items-center gap-12 rounded-[36px] bg-emerald px-[clamp(24px,5vw,72px)] py-12 md:py-16">
+        <div className="flex flex-wrap items-center gap-8 rounded-[36px] bg-emerald px-6 py-10 sm:gap-12 sm:px-[clamp(24px,5vw,72px)] md:py-16">
           <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-[18px]">
             <Eyebrow tone="dark">Client stories</Eyebrow>
             <h2
@@ -69,7 +69,7 @@ export function Testimonials() {
             ) : null}
           </div>
 
-          <div className="flex min-w-0 flex-[2_1_520px] flex-col gap-6 rounded-[28px] border border-gold/30 bg-[rgba(251,248,241,0.06)] p-7 sm:p-10">
+          <div className="flex min-w-0 flex-[2_1_520px] flex-col gap-6 rounded-[28px] border border-gold/30 bg-[rgba(251,248,241,0.06)] p-6 sm:p-10">
             <div
               role="img"
               aria-label={`${current.rating} out of 5 stars`}
@@ -95,7 +95,7 @@ export function Testimonials() {
                       isActive ? "visible opacity-100" : "invisible opacity-0",
                     )}
                   >
-                    <blockquote className="m-0 text-[20px] font-medium leading-[1.45] text-ivory sm:text-[24px]">
+                    <blockquote className="m-0 text-[18px] font-medium leading-[1.45] text-ivory sm:text-[24px]">
                       “{item.quote}”
                     </blockquote>
                     <p className="m-0 flex flex-col">

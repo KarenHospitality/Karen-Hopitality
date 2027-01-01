@@ -1,3 +1,4 @@
+import { FaqAccordion } from "@/components/home/FaqAccordion";
 import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { faqs } from "@/data/sections";
@@ -38,26 +39,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-3">
-          {faqs.map((faq, index) => (
-            <details
-              key={faq.question}
-              open={index === 0}
-              className="group rounded-[20px] border border-border bg-white px-6"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] font-bold text-emerald [&::-webkit-details-marker]:hidden">
-                <span>{faq.question}</span>
-                <span
-                  aria-hidden="true"
-                  className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-sand text-xl text-emerald transition-[transform,background-color,color] duration-200 group-open:rotate-45 group-open:bg-emerald group-open:text-ivory"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="m-0 pb-5 text-text-muted">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={faqs} />
       </Container>
     </section>
   );

@@ -50,9 +50,9 @@ export const services: Service[] = [
     shortDescription:
       "Furniture and layouts for new dining rooms and refreshes of existing ones.",
     image: {
-      src: "/images/2026/12/07-service-03-furniture-dining-setup.webp",
-      alt: "Restaurant dining room arranged with tables, chairs, lighting and table settings",
-      objectPosition: "center 60%",
+      src: "/images/2027/01/furniture-dining-setup.webp",
+      alt: "Luxury restaurant dining room with round tables, upholstered chairs, greenery chandeliers and skyline windows",
+      objectPosition: "center 65%",
     },
     href: "#contact",
     includes: [
@@ -89,9 +89,9 @@ export const services: Service[] = [
     shortDescription:
       "New and refreshed food, beverage and bar menus that are easy to order from.",
     image: {
-      src: "/images/2026/12/09-service-05-menu-planning-design.webp",
-      alt: "Hospitality specialist reviewing restaurant menu layout and design",
-      objectPosition: "center 35%",
+      src: "/images/2027/01/menu-planning-design.webp",
+      alt: "Open printed restaurant menu featuring Starters and Mains on dark slate with a gold pen and linen napkin",
+      objectPosition: "center center",
     },
     href: "#contact",
     includes: [

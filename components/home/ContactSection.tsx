@@ -28,7 +28,7 @@ export function ContactSection() {
             className="absolute inset-0 bg-[rgba(8,36,26,0.88)]"
           />
 
-          <div className="relative z-10 flex flex-wrap items-center gap-12 px-[clamp(24px,5vw,72px)] py-14 md:py-[72px]">
+          <div className="relative z-10 flex flex-wrap items-center gap-10 px-5 py-10 sm:gap-12 sm:px-[clamp(24px,5vw,72px)] sm:py-14 md:py-[72px]">
             <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-5 text-pearl">
               <h2
                 id="contact-heading"

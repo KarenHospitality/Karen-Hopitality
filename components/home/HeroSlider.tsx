@@ -61,7 +61,7 @@ export function HeroSlider({ children }: HeroSliderProps) {
       aria-label="Karen Hospitality highlights"
       onKeyDown={handleKeyDown}
       {...handlers}
-      className="relative flex min-h-[640px] flex-col overflow-hidden bg-[#0A2C20] md:min-h-[780px]"
+      className="relative flex min-h-[600px] flex-col overflow-hidden bg-[#0A2C20] md:min-h-[780px]"
     >
       {/* Background images: full width on mobile, right 60% on desktop */}
       <div
@@ -99,10 +99,10 @@ export function HeroSlider({ children }: HeroSliderProps) {
         })}
       </div>
 
-      {/* Overlay gradient (84% dark green on mobile, fades from solid #0A2C20 on left into right 60% photo on desktop) */}
+      {/* Overlay gradient (lighter 68% dark green on mobile, smooth fade from #0A2C20 on left into right 60% photo on desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[rgba(10,44,32,0.84)] md:bg-[linear-gradient(90deg,#0A2C20_0%,#0A2C20_38%,rgba(10,44,32,0.78)_54%,rgba(10,44,32,0.22)_78%,rgba(10,44,32,0.1)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[rgba(10,44,32,0.68)] md:bg-[linear-gradient(90deg,#0A2C20_0%,rgba(10,44,32,0.88)_36%,rgba(10,44,32,0.48)_52%,rgba(10,44,32,0.12)_74%,rgba(10,44,32,0.04)_100%)]"
       />
 
       {/* UtilityBar + Header */}
@@ -128,7 +128,7 @@ export function HeroSlider({ children }: HeroSliderProps) {
                     : "opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s",
                 }}
                 className={cn(
-                  "[grid-area:1/1] flex flex-col justify-center gap-[26px]",
+                  "[grid-area:1/1] flex flex-col justify-center gap-5 md:gap-[26px]",
                   isActive
                     ? "visible translate-y-0 opacity-100"
                     : "invisible translate-y-4 opacity-0",
@@ -138,19 +138,20 @@ export function HeroSlider({ children }: HeroSliderProps) {
                   {slide.eyebrow}
                 </Eyebrow>
 
-                <HeadingTag className="m-0 max-w-[820px] font-display text-[clamp(38px,5.4vw,74px)] font-semibold leading-[1.08] tracking-normal text-ivory text-balance">
+                <HeadingTag className="m-0 max-w-[820px] font-display text-[clamp(32px,5.4vw,74px)] font-semibold leading-[1.08] tracking-normal text-ivory text-balance">
                   {slide.heading}
                 </HeadingTag>
 
-                <p className="m-0 max-w-[560px] text-lg leading-[1.65] text-pearl">
+                <p className="m-0 max-w-[560px] text-base leading-[1.65] text-pearl sm:text-lg">
                   {slide.description}
                 </p>
 
-                <div className="flex flex-wrap gap-3.5 pt-1">
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:gap-3.5">
                   <Button
                     href={slide.primaryCta.href}
                     variant="primary"
                     tabIndex={isActive ? 0 : -1}
+                    className="w-full sm:w-auto"
                   >
                     {slide.primaryCta.label}
                   </Button>
@@ -158,6 +159,7 @@ export function HeroSlider({ children }: HeroSliderProps) {
                     href={slide.secondaryCta.href}
                     variant="outline-light"
                     tabIndex={isActive ? 0 : -1}
+                    className="w-full sm:w-auto"
                   >
                     {slide.secondaryCta.label}
                   </Button>

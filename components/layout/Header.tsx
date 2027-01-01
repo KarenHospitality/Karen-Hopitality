@@ -75,16 +75,16 @@ export function Header() {
       >
         <div
           className={cn(
-            "mx-auto flex max-w-[1240px] items-center justify-between gap-5 transition-all duration-300",
+            "mx-auto flex max-w-[1240px] items-center justify-between gap-3 sm:gap-5 transition-all duration-300",
             scrolled
               ? "py-0"
-              : "rounded-full border border-[rgba(251,248,241,0.14)] bg-[rgba(251,248,241,0.08)] py-2.5 pr-2.5 pl-6 backdrop-blur-[14px]",
+              : "rounded-full border border-[rgba(251,248,241,0.14)] bg-[rgba(251,248,241,0.08)] py-2 pr-2 pl-4 backdrop-blur-[14px] sm:py-2.5 sm:pr-2.5 sm:pl-6",
           )}
         >
           <Link
             href={isHome ? "#top" : "/"}
             aria-label="Karen Hospitality home"
-            className="flex shrink-0 items-center"
+            className="flex min-w-0 shrink items-center"
           >
             <Image
               src="/brand/logo-gold.png"
@@ -92,7 +92,7 @@ export function Header() {
               width={261}
               height={36}
               preload
-              className="block h-[30px] w-auto sm:h-[36px]"
+              className="block h-[28px] w-auto sm:h-[36px]"
             />
           </Link>
 
@@ -100,36 +100,40 @@ export function Header() {
             <div className="hidden items-center gap-[26px] text-[15px] font-medium nav:flex">
               {mainNav.map((item) => {
                 const sectionId = item.href.replace(/^#/, "");
-                const isActive = isHome && activeSection === sectionId;
+                const isActive = item.href.startsWith("#")
+                  ? isHome && activeSection === sectionId
+                  : pathname === item.href;
                 const href = resolveHref(item.href);
+                const linkClass = cn(
+                  "relative py-1 whitespace-nowrap transition-colors duration-200",
+                  "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-gold after:transition-transform after:duration-200",
+                  isActive
+                    ? "text-gold after:scale-x-100"
+                    : "text-ivory after:scale-x-0 hover:text-gold hover:after:scale-x-100",
+                );
 
-                return (
-                  <a
-                    key={item.href}
-                    href={href}
-                    className={cn(
-                      "relative py-1 whitespace-nowrap transition-colors duration-200",
-                      "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-gold after:transition-transform after:duration-200",
-                      isActive
-                        ? "text-gold after:scale-x-100"
-                        : "text-ivory after:scale-x-0 hover:text-gold hover:after:scale-x-100",
-                    )}
-                  >
+                return item.href.startsWith("/") ? (
+                  <Link key={item.href} href={href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a key={item.href} href={href} className={linkClass}>
                     {item.label}
                   </a>
                 );
               })}
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <Button
-                href={resolveHref(primaryCta.href)}
-                variant="primary"
-                size="sm"
-                className="hidden sm:inline-flex"
-              >
-                {primaryCta.label}
-              </Button>
+            <div className="flex shrink-0 items-center gap-2.5">
+              <div className="hidden sm:block">
+                <Button
+                  href={resolveHref(primaryCta.href)}
+                  variant="primary"
+                  size="sm"
+                >
+                  {primaryCta.label}
+                </Button>
+              </div>
 
               <button
                 ref={menuButtonRef}

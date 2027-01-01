@@ -40,7 +40,7 @@ export const notFoundContent = {
       {
         title: "Contact Us",
         description: "Book a consultation with our team",
-        href: "/#contact",
+        href: "/contact-us",
       },
     ] satisfies PopularPageLink[],
   },

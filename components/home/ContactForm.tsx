@@ -38,7 +38,7 @@ export function ContactForm() {
       action={formAction}
       noValidate
       aria-label="Request a consultation"
-      className="grid min-w-0 flex-[1_1_460px] grid-cols-1 gap-3.5 rounded-[28px] bg-ivory p-7 sm:grid-cols-2 sm:p-9"
+      className="grid min-w-0 flex-[1_1_460px] grid-cols-1 gap-3.5 rounded-[28px] bg-ivory p-5 sm:grid-cols-2 sm:p-9"
     >
       <h3 className="col-span-full m-0 mb-1 text-[22px] font-extrabold text-emerald">
         {contactSection.formTitle}

@@ -52,6 +52,7 @@ export const mainNav: NavLink[] = [
   { label: "Chefs from India", href: "#chefs" },
   { label: "Reviews", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export const primaryCta = { label: "Request a Consultation", href: "#contact" };

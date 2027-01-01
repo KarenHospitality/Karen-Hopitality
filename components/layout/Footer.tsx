@@ -42,8 +42,8 @@ export async function Footer({ hashPrefix = "" }: FooterProps) {
     href.startsWith("#") ? `${hashPrefix}${href}` : href;
 
   return (
-    <footer className="px-6 pb-6">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-12 rounded-[32px] bg-emerald-footer px-[clamp(24px,4vw,56px)] pt-16 pb-7 text-pearl">
+    <footer className="px-4 pb-4 sm:px-6 sm:pb-6">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-10 rounded-[32px] bg-emerald-footer px-6 pt-12 pb-6 text-pearl sm:gap-12 sm:px-[clamp(24px,4vw,56px)] sm:pt-16 sm:pb-7">
         <div className="flex flex-wrap gap-x-12 gap-y-10">
           <div className="flex max-w-[380px] flex-[1.6_1_280px] flex-col gap-5">
             <a

@@ -2,6 +2,8 @@
 
 import { headers } from "next/headers";
 import { z } from "zod";
+import { sendLeadNotificationEmail, type LeadEmailPayload } from "@/lib/email";
+import { saveLeadToDatabase } from "@/lib/leads";
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -121,14 +123,177 @@ export async function submitContactForm(
     };
   }
 
-  // TODO: Send email via Resend (or transactional email provider) using
-  // process.env.RESEND_API_KEY and process.env.CONTACT_TO_EMAIL.
-  console.info("[contact] Consultation inquiry received:", {
+  const lead: LeadEmailPayload = {
+    source: "Homepage Consultation Form",
     name: parsed.data.name,
     email: parsed.data.email,
     phone: parsed.data.phone,
     location: parsed.data.location,
-  });
+    message: parsed.data.message,
+  };
+
+  const [dbResult, emailResult] = await Promise.allSettled([
+    saveLeadToDatabase(lead),
+    sendLeadNotificationEmail(lead),
+  ]);
+
+  if (dbResult.status === "rejected") {
+    console.error("[contact] Failed to save lead to MongoDB:", dbResult.reason);
+  }
+  if (emailResult.status === "rejected") {
+    console.error(
+      "[contact] Failed to send notification email:",
+      emailResult.reason,
+    );
+  }
+
+  if (dbResult.status === "rejected" && emailResult.status === "rejected") {
+    return {
+      status: "error",
+      message:
+        "We could not send your request right now. Please call us at +1 224-571-7599 or email info@karenhospitality.com.",
+    };
+  }
+
+  return {
+    status: "success",
+    message:
+      "Thank you. We’ve received your details and will be in touch within one business day.",
+  };
+}
+
+export type ContactPageFormState = {
+  status: "idle" | "success" | "error";
+  message?: string;
+  fieldErrors?: Partial<
+    Record<
+      "name" | "email" | "phone" | "location" | "message" | "consent",
+      string
+    >
+  >;
+};
+
+const contactPageSchema = z.object({
+  name: contactSchema.shape.name,
+  email: contactSchema.shape.email,
+  phone: contactSchema.shape.phone,
+  restaurantName: z.string().trim().max(120).optional(),
+  location: contactSchema.shape.location,
+  targetDate: z.string().trim().max(80).optional(),
+  stage: z.string().trim().max(60).optional(),
+  services: z.array(z.string().trim().max(60)).optional(),
+  message: contactSchema.shape.message,
+  consent: z.literal("on", {
+    error: "Please accept the Privacy Policy so we can contact you.",
+  }),
+  company: z.string().optional(),
+});
+
+export async function submitContactPageForm(
+  _prevState: ContactPageFormState,
+  formData: FormData,
+): Promise<ContactPageFormState> {
+  const raw = {
+    name: String(formData.get("name") ?? ""),
+    email: String(formData.get("email") ?? ""),
+    phone: String(formData.get("phone") ?? ""),
+    restaurantName: String(formData.get("restaurantName") ?? ""),
+    location: String(formData.get("location") ?? ""),
+    targetDate: String(formData.get("targetDate") ?? ""),
+    stage: String(formData.get("stage") ?? ""),
+    services: formData.getAll("services").map((v) => String(v)),
+    message: String(formData.get("message") ?? ""),
+    consent: String(formData.get("consent") ?? ""),
+    company: String(formData.get("company") ?? ""),
+  };
+
+  if (raw.company.trim().length > 0) {
+    return {
+      status: "success",
+      message:
+        "Thank you. We’ve received your details and will be in touch within one business day.",
+    };
+  }
+
+  const headerList = await headers();
+  const forwardedFor = headerList.get("x-forwarded-for");
+  const clientKey =
+    forwardedFor?.split(",")[0]?.trim() ||
+    headerList.get("x-real-ip") ||
+    "local";
+
+  if (isRateLimited(clientKey)) {
+    return {
+      status: "error",
+      message:
+        "Too many requests. Please wait a few minutes or call us directly.",
+    };
+  }
+
+  const parsed = contactPageSchema.safeParse(raw);
+  if (!parsed.success) {
+    const fieldErrors: ContactPageFormState["fieldErrors"] = {};
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[0];
+      if (
+        key === "name" ||
+        key === "email" ||
+        key === "phone" ||
+        key === "location" ||
+        key === "message" ||
+        key === "consent"
+      ) {
+        if (!fieldErrors[key]) {
+          fieldErrors[key] = issue.message;
+        }
+      }
+    }
+
+    return {
+      status: "error",
+      message: "Please review the highlighted fields and try again.",
+      fieldErrors,
+    };
+  }
+
+  const lead: LeadEmailPayload = {
+    source: "Contact Us Page Form",
+    name: parsed.data.name,
+    email: parsed.data.email,
+    phone: parsed.data.phone,
+    location: parsed.data.location,
+    restaurantName: parsed.data.restaurantName || undefined,
+    targetDate: parsed.data.targetDate || undefined,
+    stage: parsed.data.stage || undefined,
+    services: parsed.data.services,
+    message: parsed.data.message,
+  };
+
+  const [dbResult, emailResult] = await Promise.allSettled([
+    saveLeadToDatabase(lead),
+    sendLeadNotificationEmail(lead),
+  ]);
+
+  if (dbResult.status === "rejected") {
+    console.error(
+      "[contact-us] Failed to save lead to MongoDB:",
+      dbResult.reason,
+    );
+  }
+  if (emailResult.status === "rejected") {
+    console.error(
+      "[contact-us] Failed to send notification email:",
+      emailResult.reason,
+    );
+  }
+
+  if (dbResult.status === "rejected" && emailResult.status === "rejected") {
+    return {
+      status: "error",
+      message:
+        "We could not send your request right now. Please call us at +1 224-571-7599 or email info@karenhospitality.com.",
+    };
+  }
 
   return {
     status: "success",

@@ -225,13 +225,12 @@ export const footerColumns: FooterColumn[] = [
       { label: "How It Works", href: "#process" },
       { label: "Client Stories", href: "#testimonials" },
       { label: "FAQ", href: "#faq" },
-      { label: "Blog", href: "/blog" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/contact-us" },
     ],
   },
 ];
 
 export const legalLinks = [
   { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms of Service", href: "/terms" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
